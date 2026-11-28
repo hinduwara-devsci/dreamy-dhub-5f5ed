@@ -1,0 +1,6 @@
+node_modules/
+logs/*.log
+downloads/*
+!downloads/.gitkeep
+data/history.json
+.env

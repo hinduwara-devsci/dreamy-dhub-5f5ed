@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamy DHub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%81%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2f2552;--soft:#7b6fa3;--lav:#cdb9ff;--pink:#ffc3e1;--sky:#bfe3ff;--peach:#ffe3d6;--edge:rgba(255,255,255,.85);--bad:#c2417a}
+*{box-sizing:border-box}
+html{background:#f1e8ff}
+body{margin:0;min-height:100vh;font:500 16px/1.55 Quicksand,system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
+ background:radial-gradient(60vmax 40vmax at 15% 0%,#e4d6ff 0,transparent 60%),radial-gradient(50vmax 40vmax at 100% 30%,#ffd9ec 0,transparent 60%),radial-gradient(60vmax 45vmax at 30% 110%,#cfe8ff 0,transparent 60%),linear-gradient(180deg,#f6eeff,#fff1f8 55%,#eaf5ff);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.55;z-index:-2;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:42vmax;height:42vmax;background:var(--lav);top:-14vmax;left:-12vmax}
+.b2{width:36vmax;height:36vmax;background:var(--pink);bottom:-12vmax;right:-10vmax;animation-delay:-8s}
+.b3{width:26vmax;height:26vmax;background:var(--sky);top:40%;left:55%;animation-delay:-14s}
+@keyframes drift{to{transform:translate(7vmax,5vmax) scale(1.12)}}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff,transparent),radial-gradient(2px 2px at 88% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 24% 74%,#fff,transparent),radial-gradient(2.5px 2.5px at 52% 36%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 90%,#fff,transparent),radial-gradient(2px 2px at 66% 82%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 52%,#fff,transparent);
+ animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(28px,7vw,72px) 18px 80px}
+.hero{text-align:center;margin-bottom:34px;position:relative}
+.orb{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 32% 28%,#fff 0,#ffe6f4 28%,#e2d2ff 62%,#c3dcff 100%);
+ box-shadow:0 0 0 10px rgba(255,255,255,.35),0 0 60px 18px rgba(214,185,255,.65),0 0 120px 40px rgba(255,195,225,.45),inset -8px -10px 22px rgba(160,130,230,.35);
+ animation:float 7s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(255,255,255,.8);transform:rotate(-18deg) scaleY(.32);box-shadow:0 0 18px rgba(255,255,255,.9)}
+@keyframes float{50%{transform:translateY(-12px)}}
+h1{font:italic 600 clamp(48px,11vw,92px)/.95 "Cormorant Garamond",serif;margin:0 0 12px;letter-spacing:-.015em;
+ background:linear-gradient(95deg,#7f62f0,#f36db4 52%,#4fa6ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(190,150,255,.4));animation:rise 1.2s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(8px)}}
+.sub{color:var(--soft);margin:0 auto;max-width:430px;font-size:17px}
+.glass{position:relative;border-radius:34px;padding:clamp(18px,3.4vw,30px);margin-bottom:24px;
+ background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.26));
+ backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);
+ box-shadow:0 24px 60px -18px rgba(150,115,230,.35),0 2px 0 rgba(255,255,255,.9) inset}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+ background:linear-gradient(135deg,#fff,rgba(205,185,255,.7) 30%,rgba(255,195,225,.7) 60%,rgba(191,227,255,.9));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=url]{flex:1 1 240px;min-width:0;border:0;background:rgba(255,255,255,.7);border-radius:99px;padding:16px 24px;font:inherit;color:var(--ink);outline:none;box-shadow:inset 0 2px 8px rgba(160,130,230,.15),0 0 0 1.5px rgba(255,255,255,.9);transition:box-shadow .25s}
+input[type=url]::placeholder{color:#a99cc9}
+input[type=url]:focus{box-shadow:inset 0 2px 8px rgba(160,130,230,.15),0 0 0 3px rgba(190,150,255,.55),0 0 28px rgba(210,170,255,.5)}
+button:focus-visible,a:focus-visible{outline:3px solid #8a6bff;outline-offset:3px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:15px 26px;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.75);box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 6px 16px -6px rgba(150,115,230,.35);transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px #fff,0 12px 24px -8px rgba(150,115,230,.5)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.go{color:#fff;background:linear-gradient(100deg,#9c7dff,#ff8fcb 70%,#ffa9c9);box-shadow:0 10px 28px -8px rgba(230,110,190,.65),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 6px rgba(120,60,160,.3)}
+.go:hover{box-shadow:0 16px 34px -8px rgba(230,110,190,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.plats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.chip{padding:6px 16px 6px 12px;border-radius:99px;font-size:14px;font-weight:700;background:rgba(255,255,255,.45);color:var(--soft);transition:.35s;display:flex;align-items:center;gap:8px}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:#d6cbef;transition:.35s}
+.chip.on{background:#fff;color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 20px -6px rgba(170,130,255,.55)}
+.chip.on::before{background:linear-gradient(135deg,#9c7dff,#ff8fcb);box-shadow:0 0 10px #ff8fcb}
+.err{display:none;margin-top:16px;padding:13px 20px;border-radius:20px;background:rgba(255,214,232,.75);color:#8a2147;font-weight:700;text-align:center}
+#preview{display:none}
+.pv{display:grid;grid-template-columns:minmax(0,270px) 1fr;gap:24px;align-items:start}
+.thumb{aspect-ratio:16/9;border-radius:24px;background:linear-gradient(135deg,var(--lav),var(--pink));object-fit:cover;width:100%;box-shadow:0 16px 34px -12px rgba(150,115,230,.55),0 0 0 4px rgba(255,255,255,.7)}
+.pv h2{margin:2px 0 6px;font:italic 600 27px/1.15 "Cormorant Garamond",serif;overflow-wrap:anywhere}
+.meta{color:var(--soft);font-size:14px;margin-bottom:16px}
+.seg{display:inline-flex;background:rgba(255,255,255,.5);border-radius:99px;padding:4px;margin-bottom:14px;box-shadow:inset 0 1px 4px rgba(160,130,230,.18)}
+.seg button{padding:9px 22px;border-radius:99px;background:transparent;box-shadow:none}
+.seg button:hover{transform:none;box-shadow:none}
+.seg button.on{background:#fff;box-shadow:0 4px 14px -4px rgba(150,115,230,.5)}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.q{padding:10px 18px}
+.q.on{background:#fff;box-shadow:0 0 0 2px #b79bff,0 8px 20px -6px rgba(170,130,255,.6)}
+.q small{color:var(--soft);font-weight:600;margin-left:6px}
+h3{font:italic 600 34px/1 "Cormorant Garamond",serif;margin:0 0 16px}
+.job{display:grid;grid-template-columns:68px 1fr auto;gap:16px;align-items:center;padding:12px;margin-bottom:10px;border-radius:26px;background:rgba(255,255,255,.42);box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+.job:last-child{margin-bottom:0}
+.job img,.job .ph{width:68px;height:68px;border-radius:20px;object-fit:cover;background:linear-gradient(135deg,var(--lav),var(--sky))}
+.jt{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.js{font-size:13px;color:var(--soft)}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.8);overflow:hidden;margin:8px 0 3px;box-shadow:inset 0 1px 3px rgba(160,130,230,.25)}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#9c7dff,#ff8fcb,#6cb6ff,#9c7dff);background-size:200% 100%;animation:flow 2.4s linear infinite;transition:width .3s;box-shadow:0 0 14px rgba(255,143,203,.7)}
+@keyframes flow{to{background-position:-200% 0}}
+.acts{display:flex;gap:8px}
+.acts .btn,.acts button{padding:10px 18px;font-size:14px}
+.dl{background:linear-gradient(100deg,#a6e9d0,#a9d5ff);color:#1f4b52}
+.empty{color:var(--soft);text-align:center;padding:26px 0;font-style:italic}
+.fail{color:var(--bad);font-weight:700}
+.foot{color:var(--soft);font-size:13px;text-align:center;opacity:.85}
+@media(max-width:620px){.pv{grid-template-columns:1fr}.job{grid-template-columns:52px 1fr}.job img,.job .ph{width:52px;height:52px;border-radius:16px}.acts{grid-column:1/-1}.row button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="stars"></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="orb" aria-hidden="true"></div>
+    <h1>Dreamy DHub</h1>
+    <p class="sub">Paste a link, pick a quality, and keep your favourite videos close on your own Wi-Fi.</p>
+  </header>
+
+  <section class="glass">
+    <div class="row">
+      <input id="url" type="url" placeholder="Paste a YouTube, Instagram, TikTok or Facebook link" autocomplete="off" aria-label="Video link">
+      <button id="paste" type="button">Paste</button>
+      <button id="fetch" class="go" type="button">Get video</button>
+    </div>
+    <div class="plats" id="plats"></div>
+    <div class="err" id="err" role="alert"></div>
+  </section>
+
+  <section class="glass" id="preview">
+    <div class="pv">
+      <img class="thumb" id="th" alt="" referrerpolicy="no-referrer">
+      <div>
+        <h2 id="pt"></h2><div class="meta" id="pm"></div>
+        <div class="seg" id="seg"><button type="button" data-m="video" class="on">Video</button><button type="button" data-m="audio">Audio only</button></div>
+        <div class="qs" id="qs"></div>
+        <button id="dlbtn" class="go" type="button">Download</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass">
+    <h3>Your downloads</h3>
+    <div id="jobs"><div class="empty">Nothing yet. Paste a link above to start.</div></div>
+  </section>
+  <p class="foot">Only save videos you own or have permission to download.</p>
+</main>
+<script src="/netlify-config.js"></script>
+<script>
+// Netlify hosts the static UI. Point this at the separately hosted Dreamy DHub API.
+window.DHUB_API_BASE = window.DHUB_API_BASE || '';
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const API_BASE = String(window.DHUB_API_BASE || '').replace(/\/$/, '');
+const endpoint = path => API_BASE + path;
+const PL = [['youtube','YouTube',/youtube\.com|youtu\.be/i],['instagram','Instagram',/instagram\.com/i],['tiktok','TikTok',/tiktok\.com/i],['facebook','Facebook',/facebook\.com|fb\.watch/i]];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bytes = n => !n ? '' : n > 1e9 ? (n/1e9).toFixed(2)+' GB' : n > 1e6 ? (n/1e6).toFixed(1)+' MB' : Math.round(n/1e3)+' KB';
+const dur = s => s ? `${Math.floor(s/3600) ? Math.floor(s/3600)+':' : ''}${String(Math.floor(s/60)%60).padStart(Math.floor(s/3600)?2:1,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}` : '';
+let info = null, mode = 'video', quality = null;
+const jobs = new Map();
+
+$('#plats').innerHTML = PL.map(p => `<span class="chip" data-p="${p[0]}">${p[1]}</span>`).join('');
+function detect() {
+  const v = $('#url').value;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', PL.find(p => p[0] === c.dataset.p)[2].test(v)));
+}
+function showErr(m) { const e = $('#err'); e.textContent = m || ''; e.style.display = m ? 'block' : 'none'; }
+async function api(path, opts, method = opts ? 'POST' : 'GET') {
+  const r = await fetch(endpoint(path), { method, headers: opts ? {'Content-Type':'application/json'} : {}, ...(opts ? { body: JSON.stringify(opts) } : {}) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Request failed.');
+  return d;
+}
+$('#url').addEventListener('input', detect);
+$('#url').addEventListener('keydown', e => e.key === 'Enter' && getInfo());
+$('#paste').onclick = async () => {
+  try { $('#url').value = (await navigator.clipboard.readText()).trim(); detect(); getInfo(); }
+  catch { $('#url').focus(); showErr('Your browser blocked clipboard access on this address. Long-press the box and paste instead.'); }
+};
+$('#fetch').onclick = getInfo;
+
+async function getInfo() {
+  const url = $('#url').value.trim(); if (!url) return showErr('Paste a link first.');
+  showErr(''); $('#preview').style.display = 'none';
+  const b = $('#fetch'); b.disabled = true; b.textContent = 'Looking…';
+  try { info = await api('/api/info', { url }); renderPreview(); }
+  catch (e) { showErr(e.message); }
+  b.disabled = false; b.textContent = 'Get video';
+}
+function renderPreview() {
+  $('#th').src = info.thumbnail || '';
+  $('#pt').textContent = info.title;
+  $('#pm').textContent = [info.platformName, info.uploader, dur(info.duration)].filter(Boolean).join(' · ');
+  $('#seg [data-m=audio]').style.display = info.audio ? '' : 'none';
+  setMode('video'); $('#preview').style.display = 'block';
+  $('#preview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  const opts = m === 'video' ? info.video : [{ id: 'audio', label: info.audio.label }];
+  quality = opts[0]?.id;
+  $('#qs').innerHTML = opts.length ? opts.map((o, i) => `<button type="button" class="q ${i ? '' : 'on'}" data-q="${esc(o.id)}">${esc(o.label)}${o.size ? `<small>~${bytes(o.size)}</small>` : ''}</button>`).join('') : '<span class="meta">No video formats found.</span>';
+  if (m === 'video' && !info.ffmpeg) $('#qs').insertAdjacentHTML('beforeend', '<div class="meta" style="width:100%">ffmpeg isn’t installed, so only single-file formats are available.</div>');
+}
+$('#seg').onclick = e => e.target.dataset.m && setMode(e.target.dataset.m);
+$('#qs').onclick = e => { const b = e.target.closest('.q'); if (!b) return; quality = b.dataset.q; document.querySelectorAll('.q').forEach(x => x.classList.toggle('on', x === b)); };
+$('#dlbtn').onclick = async () => {
+  if (!quality) return;
+  const b = $('#dlbtn'); b.disabled = true;
+  try { await api('/api/download', { url: info.url, mode, quality, title: info.title, thumbnail: info.thumbnail }); showErr(''); $('#jobs').scrollIntoView({ behavior: 'smooth' }); }
+  catch (e) { showErr(e.message); }
+  b.disabled = false;
+};
+
+function renderJobs() {
+  const list = [...jobs.values()].sort((a, b) => b.createdAt - a.createdAt);
+  $('#jobs').innerHTML = list.length ? list.map(jobHTML).join('') : '<div class="empty">Nothing yet. Paste a link above to start.</div>';
+}
+function jobHTML(j) {
+  const busy = j.status === 'queued' || j.status === 'downloading';
+  const thumb = j.thumbnail ? `<img src="${esc(j.thumbnail)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=ph></div>'">` : '<div class="ph"></div>';
+  let mid = `<div class="js">${esc(j.platform)} · ${j.mode === 'audio' ? 'Audio' : (/^\d+$/.test(j.quality) ? j.quality + 'p' : 'Video')}`;
+  if (j.status === 'queued') mid += ' · Waiting in line</div>';
+  else if (j.status === 'downloading') mid += ` · ${Math.round(j.progress)}%${j.speed ? ' · ' + bytes(j.speed) + '/s' : ''}${j.eta ? ' · ' + j.eta + 's left' : ''}</div><div class="bar"><i style="width:${j.progress}%"></i></div>`;
+  else if (j.status === 'completed') mid += ` · ${bytes(j.size)}${j.missing ? ' · File was deleted' : ''}</div>`;
+  else mid += `</div><div class="js fail">${esc(j.error)}</div>`;
+  const acts = (j.status === 'completed' && !j.missing ? `<a class="btn dl" href="${esc(API_BASE + j.downloadUrl)}" download>Save file</a>` : '') + (busy ? '' : `<button type="button" data-rm="${esc(j.id)}">Remove</button>`);
+  return `<div class="job">${thumb}<div style="min-width:0"><div class="jt" title="${esc(j.title)}">${esc(j.title)}</div>${mid}</div><div class="acts">${acts}</div></div>`;
+}
+$('#jobs').onclick = async e => { const id = e.target.dataset.rm; if (id) try { await api('/api/jobs/' + id, null, 'DELETE'); await refreshJobs(); } catch (err) { showErr(err.message); } };
+
+async function refreshJobs() {
+  try { const list = await api('/api/jobs'); jobs.clear(); list.forEach(j => jobs.set(j.id, j)); renderJobs(); }
+  catch (e) { showErr('Can’t reach the download server. Configure DHUB_API_BASE with your backend URL.'); }
+}
+// Socket.IO is optional: Netlify serves the UI separately, so polling keeps progress/history in sync.
+if (API_BASE) {
+  const socketScript = document.createElement('script');
+  socketScript.src = endpoint('/socket.io/socket.io.js');
+  socketScript.onload = () => {
+    if (!window.io) return;
+    const socket = window.io(API_BASE, { transports: ['websocket', 'polling'] });
+    socket.on('jobs', l => { jobs.clear(); l.forEach(j => jobs.set(j.id, j)); renderJobs(); });
+    socket.on('job:update', j => { jobs.set(j.id, j); renderJobs(); });
+    socket.on('job:remove', id => { jobs.delete(id); renderJobs(); });
+  };
+  document.head.appendChild(socketScript);
+}
+refreshJobs();
+api('/api/status').then(s => { if (!s.ytdlp) showErr('yt-dlp wasn’t found on the backend. Install it on the download server.'); }).catch(() => showErr('UI is online, but the download backend is not configured or reachable. Set DHUB_API_BASE to your backend URL.'));
+setInterval(refreshJobs, 4000);
+</script>
+</body>
+</html>
